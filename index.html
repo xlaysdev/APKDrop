@@ -232,6 +232,44 @@
       font-size: 13px;
     }
 
+    .more-info {
+      margin: 0 0 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .more-info summary {
+      width: fit-content;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      list-style-position: inside;
+    }
+
+    .more-info summary:hover { color: var(--text); }
+
+    .more-info-content {
+      display: grid;
+      gap: 7px;
+      padding: 10px 0 2px;
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .more-info-content strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .source-url {
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      overflow-wrap: anywhere;
+    }
+
     .actions {
       display: flex;
       align-items: center;
@@ -454,8 +492,36 @@
         arrow.innerHTML = '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/>';
         link.append(arrow);
 
+        const details = document.createElement("details");
+        details.className = "more-info";
+
+        const summary = document.createElement("summary");
+        summary.textContent = "More info";
+
+        const detailContent = document.createElement("div");
+        detailContent.className = "more-info-content";
+
+        const appVersion = document.createElement("div");
+        const versionLabel = document.createElement("strong");
+        versionLabel.textContent = "Version: ";
+        appVersion.append(versionLabel, document.createTextNode(app.version || "Not specified"));
+
+        const source = document.createElement("div");
+        const sourceLabel = document.createElement("strong");
+        sourceLabel.textContent = "Download source: ";
+        const sourceLink = document.createElement("a");
+        sourceLink.className = "source-url";
+        sourceLink.href = app.url;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = app.url;
+        source.append(sourceLabel, sourceLink);
+
+        detailContent.append(appVersion, source);
+        details.append(summary, detailContent);
+
         actions.append(host, link);
-        card.append(top, desc, actions);
+        card.append(top, desc, details, actions);
         list.append(card);
       }
     }
