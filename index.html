@@ -431,7 +431,7 @@
     function render() {
       const q = search.value.trim().toLowerCase();
       const filtered = apps.filter(app =>
-        [app.name, app.version, app.description].join(" ").toLowerCase().includes(q)
+        [app.name, app.version, app.description, app.full_description].join(" ").toLowerCase().includes(q)
       );
 
       count.textContent = filtered.length + (filtered.length === 1 ? " app" : " apps");
@@ -514,8 +514,17 @@
 
         const detailContent = document.createElement("div");
         detailContent.className = "more-info-content";
-        detailContent.textContent = app.description || "No description available.";
+        const shortLabel = document.createElement("strong");
+        shortLabel.textContent = "In short";
+        const shortDescription = document.createElement("p");
+        shortDescription.textContent = app.description || "No short description available.";
 
+        const fullLabel = document.createElement("strong");
+        fullLabel.textContent = "About this app";
+        const fullDescription = document.createElement("p");
+        fullDescription.textContent = app.full_description || "No full description available.";
+
+        detailContent.append(shortLabel, shortDescription, fullLabel, fullDescription);
         details.append(summary, detailContent);
 
         actions.append(host, link);
@@ -553,6 +562,7 @@
               url: app.url.trim(),
               version: typeof app.version === "string" ? app.version : "",
               description: typeof app.description === "string" ? app.description : "",
+              full_description: typeof app.full_description === "string" ? app.full_description : "",
               icon_url
             };
           })
