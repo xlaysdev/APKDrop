@@ -55,7 +55,7 @@
     document.querySelector("#year").textContent = new Date().getFullYear();
 
     function safeHost(url) {
-      try { return new URL(url).hostname; } catch { return "External download"; }
+      try { return new URL(url, document.baseURI).hostname; } catch { return "External download"; }
     }
     function render() {
       const q = search.value.trim().toLowerCase();
@@ -78,7 +78,7 @@
         icon.textContent = (app.name[0] || "A").toUpperCase();
         if (app.icon_url) {
           const image = document.createElement("img");
-          image.src = app.icon_url;
+          image.src = new URL(app.icon_url, document.baseURI).href;
           image.alt = app.name + " icon";
           image.referrerPolicy = "no-referrer";
           image.onerror = () => { image.remove(); icon.textContent = (app.name[0] || "A").toUpperCase(); };
@@ -105,13 +105,22 @@
         const data = await response.json();
         apps = (Array.isArray(data) ? data : data.apps || []).filter(app =>
           app && typeof app.name === "string" && typeof app.url === "string" && /^https?:\/\//i.test(app.url)
-        ).map(app => ({
-          name: app.name.trim(),
-          url: app.url.trim(),
-          version: typeof app.version === "string" ? app.version : "",
-          description: typeof app.description === "string" ? app.description : "",
-          icon_url: typeof app.icon_url === "string" && /^https?:\/\//i.test(app.icon_url.trim()) ? app.icon_url.trim() : ""
-        })).filter(app => app.name);
+        ).map(app => {
+          let icon_url = "";
+          if (typeof app.icon_url === "string" && app.icon_url.trim()) {
+            try {
+              const parsed = new URL(app.icon_url.trim(), document.baseURI);
+              if (parsed.protocol === "http:" || parsed.protocol === "https:") icon_url = app.icon_url.trim();
+            } catch {}
+          }
+          return {
+            name: app.name.trim(),
+            url: app.url.trim(),
+            version: typeof app.version === "string" ? app.version : "",
+            description: typeof app.description === "string" ? app.description : "",
+            icon_url
+          };
+        }).filter(app => app.name);
         render();
       } catch (error) {
         list.innerHTML = '<div class="empty"><strong>Could not load the APK list</strong><span>Make sure apks.json exists beside index.html and contains valid JSON.</span></div>';
