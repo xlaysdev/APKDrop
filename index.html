@@ -225,6 +225,14 @@
       font-size: 12px;
     }
 
+    .card-description {
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
     .more-info {
       margin: 14px 0 13px;
       border-top: 1px solid var(--border);
@@ -484,6 +492,10 @@
         info.append(name, version);
         top.append(icon, info);
 
+        const shortDescription = document.createElement("p");
+        shortDescription.className = "card-description";
+        shortDescription.textContent = app.description || "";
+
         const actions = document.createElement("div");
         actions.className = "actions";
 
@@ -514,21 +526,12 @@
 
         const detailContent = document.createElement("div");
         detailContent.className = "more-info-content";
-        const shortLabel = document.createElement("strong");
-        shortLabel.textContent = "In short";
-        const shortDescription = document.createElement("p");
-        shortDescription.textContent = app.description || "No short description available.";
+        detailContent.textContent = app.full_description || "No full description available.";
 
-        const fullLabel = document.createElement("strong");
-        fullLabel.textContent = "About this app";
-        const fullDescription = document.createElement("p");
-        fullDescription.textContent = app.full_description || "No full description available.";
-
-        detailContent.append(shortLabel, shortDescription, fullLabel, fullDescription);
         details.append(summary, detailContent);
 
         actions.append(host, link);
-        card.append(top, details, actions);
+        card.append(top, shortDescription, details, actions);
         list.append(card);
       }
     }
