@@ -3,128 +3,384 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b12">
+  <meta name="theme-color" content="#0b0d12">
   <meta name="description" content="APKDrop — a simple collection of Android app downloads.">
   <title>APKDrop — Android downloads</title>
   <style>
-    :root{
-      color-scheme:dark;
-      --bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d40;
-      --text:#f4f6ff;--muted:#929bb1;--accent:#8b7cff;--accent2:#5de0c1;
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-hover: #181e29;
+      --border: #272e3b;
+      --text: #f1f3f7;
+      --muted: #9aa3b2;
+      --accent: #8b83f6;
     }
-    *{box-sizing:border-box}
-    html{min-width:320px;overflow-x:hidden;scroll-behavior:smooth}
-    body{
-      margin:0;min-height:100vh;overflow-x:hidden;
-      background:radial-gradient(ellipse at 50% -20%,#252044 0,transparent 45%),var(--bg);
-      color:var(--text);
-      font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .wrap{width:min(1050px,calc(100% - 40px));margin-inline:auto;min-width:0}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0}
-    .brand{display:flex;align-items:center;gap:11px;min-width:0;font-weight:850;font-size:20px;letter-spacing:-.7px}
-    .logo{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#5c50ca);box-shadow:0 8px 28px #7163ff40}
-    .logo svg{width:21px}
-    .pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:11px;white-space:nowrap}
-    .hero{padding:68px 0 36px;text-align:center}
-    .eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-    h1{font-size:clamp(38px,8vw,68px);line-height:1.04;letter-spacing:-2.8px;margin:14px 0;background:linear-gradient(100deg,#fff 25%,#b8afff 75%);color:transparent;background-clip:text}
-    .sub{color:var(--muted);max-width:520px;margin:0 auto 28px;font-size:15px}
-    .searchbox{
-      display:block;position:relative;width:min(100%,510px);min-width:0;margin:0 auto;
+
+    .wrap {
+      width: min(100% - 36px, 960px);
+      margin-inline: auto;
     }
-    .searchbox input{
-      display:block;width:100%;min-width:0;height:54px;margin:0;
-      padding:0 18px 0 49px;
-      appearance:none;-webkit-appearance:none;
-      background:linear-gradient(145deg,#141a29,#101522);
-      border:1px solid var(--line);border-radius:15px;
-      color:var(--text);font:inherit;font-size:15px;line-height:normal;
-      outline:none;box-shadow:0 8px 30px #00000018;
+
+    .top {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .searchbox input::placeholder{color:#78839c;opacity:1}
-    .searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff20,0 8px 30px #00000018}
-    .searchbox svg{
-      position:absolute;left:17px;top:50%;transform:translateY(-50%);
-      width:19px;height:19px;color:var(--muted);pointer-events:none;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.5px;
     }
-    .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;margin:32px 0 16px}
-    .sectionhead h2{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.45px;overflow-wrap:anywhere}
-    .count{flex:none;font-size:12px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:14px;min-width:0}
-    .card{min-width:0;background:linear-gradient(145deg,#151a29,#101420);border:1px solid var(--line);border-radius:18px;padding:19px;transition:transform .18s,border-color .18s}
-    .card:hover{transform:translateY(-3px);border-color:#655bd0}
-    .cardtop{display:flex;align-items:center;gap:13px;min-width:0}
-    .appicon{width:48px;height:48px;flex:none;border-radius:14px;background:#25223f;color:#b9b0ff;display:grid;place-items:center;font-size:19px;font-weight:850;overflow:hidden}
-    .appicon img{width:100%;height:100%;object-fit:cover;display:block}
-    .appname{font-weight:750;font-size:16px;overflow-wrap:anywhere}
-    .version{color:var(--muted);font-size:12px;margin-top:2px}
-    .desc{color:var(--muted);font-size:13px;min-height:39px;margin:15px 0}
-    .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
-    .host{min-width:0;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .download{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;background:var(--accent);color:white;text-decoration:none;font-weight:750;font-size:13px;padding:10px 14px;border-radius:11px;white-space:nowrap;transition:filter .15s}
-    .download:hover{filter:brightness(1.12)}
-    .download svg{width:15px;height:15px}
-    .empty{grid-column:1/-1;text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
-    .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
-    footer{border-top:1px solid var(--line);margin-top:60px;padding:22px 0 30px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    footer a{color:#b9b0ff;text-decoration:none}
-    @media(max-width:720px){
-      .wrap{width:calc(100% - 32px)}
-      .top{padding:16px 0}
-      .hero{padding:48px 0 28px}
-      h1{letter-spacing:-1.8px}
-      .sub{font-size:14px}
-      .sectionhead{align-items:flex-start;margin-top:28px}
-      .sectionhead h2{font-size:17px}
-      .grid{grid-template-columns:minmax(0,1fr)}
-      .card{padding:17px}
-      footer{margin-top:44px}
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
     }
-    @media(max-width:380px){
-      .pill{font-size:9px;padding:5px 8px}
-      .brand{font-size:18px}
-      .actions{gap:8px}
-      .download{padding:9px 11px}
+
+    .logo svg { width: 19px; height: 19px; }
+
+    .pill {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .7px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 68px 0 44px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(36px, 7vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    .sub {
+      max-width: 500px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .searchbox {
+      position: relative;
+      display: block;
+      width: min(100%, 480px);
+      margin: 0 auto;
+    }
+
+    .searchbox svg {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      width: 18px;
+      height: 18px;
+      display: block;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .searchbox input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      margin: 0;
+      padding: 0 15px 0 43px;
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .searchbox input::placeholder { color: #8791a1; opacity: 1; }
+
+    .searchbox input:focus {
+      border-color: var(--accent);
+    }
+
+    .sectionhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 15px;
+    }
+
+    .sectionhead h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -.4px;
+    }
+
+    .count {
+      flex: none;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+
+    .cardtop {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .appicon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 750;
+    }
+
+    .appicon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .appname {
+      overflow-wrap: anywhere;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .version {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .desc {
+      min-height: 39px;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .host {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .download {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: none;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #20283a;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .download:hover { background: #293348; }
+    .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .download svg { width: 15px; height: 15px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 34px 18px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 52px;
+      padding: 18px 0 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 32px); }
+      .top { min-height: 64px; }
+      .hero { padding: 52px 0 35px; }
+      h1 { letter-spacing: -1.5px; }
+      .sectionhead h2 { font-size: 17px; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      footer { margin-top: 38px; }
+    }
+
+    @media (max-width: 360px) {
+      .brand { font-size: 17px; }
+      .pill { font-size: 9px; }
+      .card { padding: 14px; }
     }
   </style>
 </head>
 <body>
   <header class="wrap top">
-    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></span>APKDrop</div>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/>
+        </svg>
+      </span>
+      APKDrop
+    </div>
     <span class="pill">ANDROID DOWNLOADS</span>
   </header>
+
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">Your APK collection</div>
       <h1>Apps. One drop.</h1>
-      <p class="sub">Find the app you're looking for and get its download from the original source.</p>
+      <p class="sub">Find an app and download it from its original source.</p>
       <label class="searchbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m16 16 4 4"/>
+        </svg>
         <input id="search" type="search" placeholder="Search apps..." autocomplete="off" aria-label="Search apps">
       </label>
     </section>
+
     <section>
-      <div class="sectionhead"><h2>Available downloads</h2><span class="count" id="count">Loading…</span></div>
-      <div class="grid" id="apps" aria-live="polite"><div class="empty">Loading APK list…</div></div>
+      <div class="sectionhead">
+        <h2>Available downloads</h2>
+        <span class="count" id="count">Loading…</span>
+      </div>
+      <div class="grid" id="apps" aria-live="polite">
+        <div class="empty">Loading APK list…</div>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><span>© <span id="year"></span> APKDrop</span><span>Only download apps from sources you trust.</span></footer>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> APKDrop</span>
+    <span>Only download apps from sources you trust.</span>
+  </footer>
+
   <script>
     const list = document.querySelector("#apps");
     const search = document.querySelector("#search");
     const count = document.querySelector("#count");
     let apps = [];
+
     document.querySelector("#year").textContent = new Date().getFullYear();
 
     function safeHost(url) {
-      try { return new URL(url, document.baseURI).hostname; } catch { return "External download"; }
+      try { return new URL(url, document.baseURI).hostname; }
+      catch { return "External download"; }
     }
+
     function render() {
       const q = search.value.trim().toLowerCase();
-      const filtered = apps.filter(a => [a.name,a.version,a.description].join(" ").toLowerCase().includes(q));
+      const filtered = apps.filter(app =>
+        [app.name, app.version, app.description].join(" ").toLowerCase().includes(q)
+      );
+
       count.textContent = filtered.length + (filtered.length === 1 ? " app" : " apps");
       list.replaceChildren();
+
       if (!filtered.length) {
         const empty = document.createElement("div");
         empty.className = "empty";
@@ -132,65 +388,128 @@
         strong.textContent = apps.length ? "No matching apps" : "No APKs added yet";
         const note = document.createElement("span");
         note.textContent = apps.length ? "Try another search." : "Add an entry to apks.json and refresh this page.";
-        empty.append(strong,note); list.append(empty); return;
+        empty.append(strong, note);
+        list.append(empty);
+        return;
       }
+
       for (const app of filtered) {
-        const card = document.createElement("article"); card.className = "card";
-        const top = document.createElement("div"); top.className = "cardtop";
-        const icon = document.createElement("div"); icon.className = "appicon";
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const top = document.createElement("div");
+        top.className = "cardtop";
+
+        const icon = document.createElement("div");
+        icon.className = "appicon";
         icon.textContent = (app.name[0] || "A").toUpperCase();
+
         if (app.icon_url) {
           const image = document.createElement("img");
           image.src = new URL(app.icon_url, document.baseURI).href;
           image.alt = app.name + " icon";
           image.referrerPolicy = "no-referrer";
-          image.onerror = () => { image.remove(); icon.textContent = (app.name[0] || "A").toUpperCase(); };
+          image.onerror = () => {
+            image.remove();
+            icon.textContent = (app.name[0] || "A").toUpperCase();
+          };
           icon.replaceChildren(image);
         }
+
         const info = document.createElement("div");
-        const name = document.createElement("div"); name.className = "appname"; name.textContent = app.name;
-        const version = document.createElement("div"); version.className = "version"; version.textContent = app.version || "APK download";
-        info.append(name,version); top.append(icon,info);
-        const desc = document.createElement("p"); desc.className = "desc"; desc.textContent = app.description || "Download from the linked source.";
-        const actions = document.createElement("div"); actions.className = "actions";
-        const host = document.createElement("span"); host.className = "host"; host.textContent = safeHost(app.url);
-        const link = document.createElement("a"); link.className = "download"; link.href = app.url;
-        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Download";
-        const arrow = document.createElementNS("http://www.w3.org/2000/svg","svg");
-        arrow.setAttribute("viewBox","0 0 24 24"); arrow.setAttribute("fill","none"); arrow.setAttribute("stroke","currentColor"); arrow.setAttribute("stroke-width","2"); arrow.innerHTML = '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/>';
-        link.append(arrow); actions.append(host,link); card.append(top,desc,actions); list.append(card);
+        const name = document.createElement("div");
+        name.className = "appname";
+        name.textContent = app.name;
+
+        const version = document.createElement("div");
+        version.className = "version";
+        version.textContent = app.version || "APK download";
+
+        info.append(name, version);
+        top.append(icon, info);
+
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = app.description || "Download from the linked source.";
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const host = document.createElement("span");
+        host.className = "host";
+        host.textContent = safeHost(app.url);
+
+        const link = document.createElement("a");
+        link.className = "download";
+        link.href = app.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Download";
+
+        const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        arrow.setAttribute("viewBox", "0 0 24 24");
+        arrow.setAttribute("fill", "none");
+        arrow.setAttribute("stroke", "currentColor");
+        arrow.setAttribute("stroke-width", "2");
+        arrow.innerHTML = '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/>';
+        link.append(arrow);
+
+        actions.append(host, link);
+        card.append(top, desc, actions);
+        list.append(card);
       }
     }
+
     async function loadApps() {
       try {
-        const response = await fetch("./apks.json", {cache:"no-store"});
+        const response = await fetch("./apks.json", { cache: "no-store" });
         if (!response.ok) throw new Error("Could not load apks.json");
+
         const data = await response.json();
-        apps = (Array.isArray(data) ? data : data.apps || []).filter(app =>
-          app && typeof app.name === "string" && typeof app.url === "string" && /^https?:\/\//i.test(app.url)
-        ).map(app => {
-          let icon_url = "";
-          if (typeof app.icon_url === "string" && app.icon_url.trim()) {
-            try {
-              const parsed = new URL(app.icon_url.trim(), document.baseURI);
-              if (parsed.protocol === "http:" || parsed.protocol === "https:") icon_url = app.icon_url.trim();
-            } catch {}
-          }
-          return {
-            name: app.name.trim(),
-            url: app.url.trim(),
-            version: typeof app.version === "string" ? app.version : "",
-            description: typeof app.description === "string" ? app.description : "",
-            icon_url
-          };
-        }).filter(app => app.name);
+        apps = (Array.isArray(data) ? data : data.apps || [])
+          .filter(app =>
+            app &&
+            typeof app.name === "string" &&
+            typeof app.url === "string" &&
+            /^https?:\/\//i.test(app.url)
+          )
+          .map(app => {
+            let icon_url = "";
+            if (typeof app.icon_url === "string" && app.icon_url.trim()) {
+              try {
+                const parsed = new URL(app.icon_url.trim(), document.baseURI);
+                if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+                  icon_url = app.icon_url.trim();
+                }
+              } catch {}
+            }
+
+            return {
+              name: app.name.trim(),
+              url: app.url.trim(),
+              version: typeof app.version === "string" ? app.version : "",
+              description: typeof app.description === "string" ? app.description : "",
+              icon_url
+            };
+          })
+          .filter(app => app.name);
+
         render();
-      } catch (error) {
-        list.innerHTML = '<div class="empty"><strong>Could not load the APK list</strong><span>Make sure apks.json exists beside index.html and contains valid JSON.</span></div>';
+      } catch {
+        list.replaceChildren();
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        const strong = document.createElement("strong");
+        strong.textContent = "Could not load the APK list";
+        const note = document.createElement("span");
+        note.textContent = "Make sure apks.json exists beside index.html and contains valid JSON.";
+        empty.append(strong, note);
+        list.append(empty);
         count.textContent = "Unavailable";
       }
     }
-    search.addEventListener("input",render);
+
+    search.addEventListener("input", render);
     loadApps();
   </script>
 </body>
