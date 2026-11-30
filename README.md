@@ -1,22 +1,25 @@
 # APKDrop
 
-A lightweight static APK directory. The website reads `apks.txt` and builds the download cards automatically.
+A lightweight static APK directory. The website reads `apks.json` and builds the download cards automatically.
 
 ## Add an APK
 
-Edit `apks.txt`. Add one app per line using this format:
+Edit `apks.json` and add an object inside the `apps` array:
 
-```text
-Name|https://example.com/app.apk|Version|Short description
+```json
+{
+  "apps": [
+    {
+      "name": "Delta",
+      "url": "https://example.com/app.apk",
+      "version": "2.0",
+      "description": "Android app"
+    }
+  ]
+}
 ```
 
-Only the name and an absolute `https://` or `http://` URL are required. Version and description are optional. Lines starting with `#` are comments.
-
-Example:
-
-```text
-Delta|https://example.com/Delta.apk|2.0|Android app
-```
+Required fields: `name` and `url`. The URL must use `https://` or `http://`. Version and description are optional. Use valid JSON (double quotes, commas between objects).
 
 Commit the change and refresh the site. APKDrop links to the original download host; it does not store or scan APK files.
 
