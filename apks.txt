@@ -1,0 +1,4 @@
+# One APK per line:
+# Name|Download URL|Version (optional)|Description (optional)
+# Example:
+# Delta|https://example.com/app.apk|2.0|Android app
