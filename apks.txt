@@ -1,4 +1,2 @@
-# One APK per line:
-# Name|Download URL|Version (optional)|Description (optional)
-# Example:
-# Delta|https://example.com/app.apk|2.0|Android app
+# One APK per line: Name|Download URL|Version (optional)|Description (optional)
+Delta|https://delta.filenetwork.vip/file/Delta-2.747.1486.apk|2.747.1486|Delta Android app
