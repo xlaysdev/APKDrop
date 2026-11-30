@@ -68,7 +68,7 @@
         const strong = document.createElement("strong");
         strong.textContent = apps.length ? "No matching apps" : "No APKs added yet";
         const note = document.createElement("span");
-        note.textContent = apps.length ? "Try another search." : "Add an entry to apks.txt and refresh this page.";
+        note.textContent = apps.length ? "Try another search." : "Add an entry to apks.json and refresh this page.";
         empty.append(strong,note); list.append(empty); return;
       }
       for (const app of filtered) {
@@ -92,16 +92,20 @@
     }
     async function loadApps() {
       try {
-        const response = await fetch("./apks.txt", {cache:"no-store"});
-        if (!response.ok) throw new Error("Could not load apks.txt");
-        const raw = await response.text();
-        apps = raw.split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith("#")).map(line => {
-          const [name,url,version="",description=""] = line.split("|").map(part => part.trim());
-          return {name,url,version,description};
-        }).filter(app => app.name && /^https?:\/\//i.test(app.url));
+        const response = await fetch("./apks.json", {cache:"no-store"});
+        if (!response.ok) throw new Error("Could not load apks.json");
+        const data = await response.json();
+        apps = (Array.isArray(data) ? data : data.apps || []).filter(app =>
+          app && typeof app.name === "string" && typeof app.url === "string" && /^https?:\/\//i.test(app.url)
+        ).map(app => ({
+          name: app.name.trim(),
+          url: app.url.trim(),
+          version: typeof app.version === "string" ? app.version : "",
+          description: typeof app.description === "string" ? app.description : ""
+        })).filter(app => app.name);
         render();
       } catch (error) {
-        list.innerHTML = '<div class="empty"><strong>Could not load the APK list</strong><span>Make sure apks.txt exists beside index.html and is published.</span></div>';
+        list.innerHTML = '<div class="empty"><strong>Could not load the APK list</strong><span>Make sure apks.json exists beside index.html and contains valid JSON.</span></div>';
         count.textContent = "Unavailable";
       }
     }
