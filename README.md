@@ -13,13 +13,14 @@ Edit `apks.json` and add an object inside the `apps` array:
       "name": "Delta",
       "url": "https://example.com/app.apk",
       "version": "2.0",
-      "description": "Android app"
+      "description": "Android app",
+      "icon_url": "https://example.com/delta-icon.png"
     }
   ]
 }
 ```
 
-Required fields: `name` and `url`. The URL must use `https://` or `http://`. Version and description are optional. Use valid JSON (double quotes, commas between objects).
+Required fields: `name` and `url`. The URL must use `https://` or `http://`. Version, description and `icon_url` are optional. Set `icon_url` to a direct HTTP(S) image URL; leave it as an empty string or omit it to show the app's initial instead. Use valid JSON (double quotes, commas between objects).
 
 Commit the change and refresh the site. APKDrop links to the original download host; it does not store or scan APK files.
 
