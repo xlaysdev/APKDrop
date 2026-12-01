@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="25" fill="#fff"/>
-  <g stroke="#62d64f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M43 31 44 13M84 29 89 15"/>
-    <path d="M18 62c5-25 23-40 46-40s42 15 47 40l-93 2Z"/>
-    <path d="M28 71 100 69 116 111 12 111Z"/>
+  <rect width="128" height="128" rx="24" fill="#f7f7f4"/>
+  <!-- Android antennae and head -->
+  <g stroke="#78bd43" stroke-width="5.5" stroke-linecap="round" fill="none">
+    <path d="M43 27 34 14M85 27 94 14"/>
   </g>
-  <circle cx="46" cy="43" r="4.5" fill="#62d64f"/>
-  <circle cx="79" cy="42" r="4.5" fill="#62d64f"/>
-  <path d="M48 51c10 8 20 8 31 0l-5 10H56Z" fill="#62d64f"/>
-  <path d="M38 77 88 74 98 106 28 108Z" fill="#bd8127" stroke="#dc8a63" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M25 54a39 39 0 0 1 78 0v8H25Z" fill="#78bd43"/>
+  <circle cx="46" cy="43" r="4" fill="#fff"/>
+  <circle cx="82" cy="43" r="4" fill="#fff"/>
+  <!-- Arms reaching around the crate -->
+  <path d="M31 66 17 79M97 66l14 13" fill="none" stroke="#78bd43" stroke-width="10" stroke-linecap="round"/>
+  <path d="M14 76 23 68M105 68l9 8" fill="none" stroke="#78bd43" stroke-width="7" stroke-linecap="round"/>
+  <!-- Wooden shipping crate -->
+  <path d="M20 68 108 68 108 111 20 111Z" fill="#bd8847" stroke="#80552e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M20 80h88M20 98h88" stroke="#8d6136" stroke-width="2.5"/>
+  <path d="m29 71 33 37m37-37-33 37" stroke="#d4a36a" stroke-width="3" opacity=".9"/>
+  <path d="M20 68 29 61h70l9 7" fill="#d9a66a" stroke="#80552e" stroke-width="3" stroke-linejoin="round"/>
 </svg>
