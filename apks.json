@@ -6,7 +6,8 @@
       "version": "2.747.1486",
       "description": "A premium experience embedded with the latest technologies to enhance your scripting experience to the next level.",
       "full_description": "Delta is the best and safest way to experience the world of scripting with its extensive list of features that will make your life easier.",
-      "icon_url": "icons/delta/icon.png"
+      "icon_url": "icons/delta/icon.png",
+      "category": "Tools"
     }
   ]
 }
