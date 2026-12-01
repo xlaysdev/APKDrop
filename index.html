@@ -410,11 +410,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .card.card-enter { animation: card-enter .24s ease both; }
-    .card.card-enter:nth-child(2) { animation-delay: .035s; }
-    .card.card-enter:nth-child(3) { animation-delay: .07s; }
-    .card.card-enter:nth-child(4) { animation-delay: .105s; }
-    .card.card-enter:nth-child(5) { animation-delay: .14s; }
+    .card.card-enter { animation: card-enter .7s cubic-bezier(.2,.75,.25,1) both; }
+    .card.card-enter:nth-child(2) { animation-delay: .08s; }
+    .card.card-enter:nth-child(3) { animation-delay: .16s; }
+    .card.card-enter:nth-child(4) { animation-delay: .24s; }
+    .card.card-enter:nth-child(5) { animation-delay: .32s; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -491,6 +491,7 @@
     const categoryBar = document.querySelector("#categories");
     let apps = [];
     let activeCategory = "All";
+    const animatedApps = new Set();
 
     document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -521,7 +522,6 @@
     }
 
     function render() {
-      const animateCards = !list.dataset.hasRendered;
       const q = search.value.trim().toLowerCase();
       const filtered = apps.filter(app =>
         (activeCategory === "All" || app.category === activeCategory) &&
@@ -540,13 +540,15 @@
         note.textContent = apps.length ? "Try another search." : "Add an entry to apks.json and refresh this page.";
         empty.append(strong, note);
         list.append(empty);
-        list.dataset.hasRendered = "true";
         return;
       }
 
       for (const app of filtered) {
         const card = document.createElement("article");
-        card.className = animateCards ? "card card-enter" : "card";
+        const animationKey = app.url;
+        const shouldAnimate = !animatedApps.has(animationKey);
+        card.className = shouldAnimate ? "card card-enter" : "card";
+        if (shouldAnimate) animatedApps.add(animationKey);
 
         const top = document.createElement("div");
         top.className = "cardtop";
@@ -622,7 +624,6 @@
         list.append(card);
       }
 
-      list.dataset.hasRendered = "true";
     }
 
     async function loadApps() {
