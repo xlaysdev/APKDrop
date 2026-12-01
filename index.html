@@ -147,6 +147,10 @@
 
     .searchbox input::placeholder { color: #8791a1; opacity: 1; }
 
+    .searchbox input {
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+
     .searchbox input:focus {
       border-color: var(--accent);
     }
@@ -189,6 +193,7 @@
       font: inherit;
       font-size: 12px;
       cursor: pointer;
+      transition: color .16s ease, border-color .16s ease, background-color .16s ease;
     }
 
     .category:hover { color: var(--text); border-color: #465064; }
@@ -206,6 +211,7 @@
 
     .card {
       min-width: 0;
+      animation: card-enter .24s ease both;
       padding: 17px;
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -359,7 +365,15 @@
       white-space: nowrap;
     }
 
-    .download:hover { background: #293348; }
+    .download {
+      transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .download:hover {
+      background: #293348;
+      border-color: #465064;
+      transform: translateY(-1px);
+    }
     .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .download svg { width: 15px; height: 15px; }
 
@@ -389,6 +403,26 @@
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 11px;
+    }
+
+
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(2) { animation-delay: .035s; }
+    .card:nth-child(3) { animation-delay: .07s; }
+    .card:nth-child(4) { animation-delay: .105s; }
+    .card:nth-child(5) { animation-delay: .14s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
 
     @media (max-width: 600px) {
