@@ -172,6 +172,32 @@
       font-size: 12px;
     }
 
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+
+    .category {
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .category:hover { color: var(--text); border-color: #465064; }
+    .category[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: #202238;
+      color: var(--text);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -412,6 +438,7 @@
         <h2>Available downloads</h2>
         <span class="count" id="count">Loading…</span>
       </div>
+      <nav class="categories" id="categories" aria-label="Filter by category"></nav>
       <div class="grid" id="apps" aria-live="polite">
         <div class="empty">Loading APK list…</div>
       </div>
@@ -427,7 +454,9 @@
     const list = document.querySelector("#apps");
     const search = document.querySelector("#search");
     const count = document.querySelector("#count");
+    const categoryBar = document.querySelector("#categories");
     let apps = [];
+    let activeCategory = "All";
 
     document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -436,10 +465,32 @@
       catch { return "External download"; }
     }
 
+    function renderCategories() {
+      const categories = ["All", ...new Set(apps.map(app => app.category).filter(Boolean))];
+      categoryBar.replaceChildren();
+
+      for (const category of categories) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "category";
+        button.textContent = category;
+        button.setAttribute("aria-pressed", String(activeCategory === category));
+        button.addEventListener("click", () => {
+          activeCategory = category;
+          renderCategories();
+          render();
+        });
+        categoryBar.append(button);
+      }
+
+      if (!categories.includes(activeCategory)) activeCategory = "All";
+    }
+
     function render() {
       const q = search.value.trim().toLowerCase();
       const filtered = apps.filter(app =>
-        [app.name, app.version, app.description, app.full_description].join(" ").toLowerCase().includes(q)
+        (activeCategory === "All" || app.category === activeCategory) &&
+        [app.name, app.version, app.description, app.full_description, app.category].join(" ").toLowerCase().includes(q)
       );
 
       count.textContent = filtered.length + (filtered.length === 1 ? " app" : " apps");
@@ -566,11 +617,13 @@
               version: typeof app.version === "string" ? app.version : "",
               description: typeof app.description === "string" ? app.description : "",
               full_description: typeof app.full_description === "string" ? app.full_description : "",
+              category: typeof app.category === "string" && app.category.trim() ? app.category.trim() : "Uncategorized",
               icon_url
             };
           })
           .filter(app => app.name);
 
+        renderCategories();
         render();
       } catch {
         list.replaceChildren();
