@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d12">
   <meta name="description" content="APKDrop — a simple collection of Android app downloads.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
   <title>APKDrop — Android downloads</title>
   <style>
     :root {
@@ -66,7 +68,7 @@
       color: var(--text);
     }
 
-    .logo svg { width: 19px; height: 19px; }
+    .logo img { width: 100%; height: 100%; display: block; border-radius: 8px; object-fit: cover; }
 
     .pill {
       padding: 5px 9px;
@@ -384,9 +386,7 @@
   <header class="wrap top">
     <div class="brand">
       <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/>
-        </svg>
+        <img src="./favicon.svg" alt="">
       </span>
       APKDrop
     </div>
