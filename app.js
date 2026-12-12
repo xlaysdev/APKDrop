@@ -11,6 +11,14 @@ const dialog = $("#details");
 let apps = [];
 let category = "All";
 let openId = "";
+const entered = new Set();
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Glides cards to their new places where the browser supports view transitions.
+function animateChange(update) {
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(update);
+  else update();
+}
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -121,6 +129,18 @@ function card(app) {
   return node;
 }
 
+function entrance(app, index) {
+  const node = card(app);
+  node.style.viewTransitionName = "app-" + app.id;
+  if (!entered.has(app.id)) {
+    entered.add(app.id);
+    node.style.setProperty("--i", Math.min(index, 8));
+    node.classList.add("enter");
+    node.addEventListener("animationend", () => node.classList.remove("enter"), { once: true });
+  }
+  return node;
+}
+
 function emptyState(message) {
   list.replaceChildren(el("p", "empty", message));
 }
@@ -138,7 +158,7 @@ function render() {
   if (sort.value === "updated") shown.sort((a, b) => b.updated.localeCompare(a.updated));
 
   count.textContent = shown.length + (shown.length === 1 ? " app" : " apps");
-  if (shown.length) list.replaceChildren(...shown.map(card));
+  if (shown.length) list.replaceChildren(...shown.map(entrance));
   else emptyState(apps.length ? "No matching apps. Try another search." : "No apps added yet.");
 }
 
@@ -154,7 +174,7 @@ function renderCategories() {
       for (const other of categoryBar.children) {
         other.setAttribute("aria-pressed", String(other === button));
       }
-      render();
+      animateChange(render);
       writeState();
     });
     return button;
@@ -230,7 +250,7 @@ async function load() {
 }
 
 search.addEventListener("input", () => { render(); writeState(); });
-sort.addEventListener("change", () => { render(); writeState(); });
+sort.addEventListener("change", () => { animateChange(render); writeState(); });
 $("#d-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener("close", () => { openId = ""; writeState(); });

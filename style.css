@@ -1,4 +1,5 @@
 :root {
+  --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
   --bg: #10140f;
   --surface: #191f17;
@@ -46,7 +47,7 @@ a { color: inherit; }
 h1 { margin: 0 0 12px; font-size: clamp(40px, 8vw, 68px); line-height: 1; letter-spacing: -.035em; }
 h1 em { font-style: normal; color: var(--green); }
 .hero p { margin: 0; color: var(--muted); font-size: 16px; }
-.mascot { width: clamp(96px, 24vw, 208px); height: auto; animation: bob 5s ease-in-out infinite; }
+.mascot { width: clamp(96px, 24vw, 208px); height: auto; }
 @media (prefers-color-scheme: light) { h1 em { color: #3d8c0b; } }
 
 .toolbar { display: flex; gap: 10px; }
@@ -79,9 +80,12 @@ h2 { margin: 0; font-size: 19px; }
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
-  transition: border-color .16s, transform .16s;
+  transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
 }
-.card:hover { border-color: var(--green); transform: translateY(-2px); }
+.card:hover { border-color: var(--green); transform: translateY(-4px); box-shadow: 0 14px 30px rgb(0 0 0 / .18); }
+.card.enter { animation: rise .55s var(--ease) calc(var(--i) * 70ms) backwards; }
+.icon img { transition: transform .35s var(--ease); }
+.card:hover .icon img { transform: scale(1.07); }
 .cardtop, .d-head { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .cardtop > div:last-child, .d-head > div:nth-child(2) { min-width: 0; }
 .icon { width: 56px; height: 56px; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 13px; background: var(--line); font-size: 22px; font-weight: 800; }
@@ -137,6 +141,27 @@ dd code { font-size: 12px; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 48px; padding: 18px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 
+.top, .hero > div, .toolbar, .chips, .sectionhead { animation: rise .6s var(--ease) backwards; }
+.hero > div { animation-delay: 60ms; }
+.toolbar { animation-delay: 140ms; }
+.chips, .sectionhead { animation-delay: 200ms; }
+.mascot { animation: rise .7s var(--ease) 100ms backwards, bob 5s ease-in-out 800ms infinite; }
+
+input, select, .chip, .btn, .close { transition: border-color .2s, background-color .2s, color .2s, transform .15s var(--ease), filter .2s, box-shadow .2s; }
+input:hover, select:hover, .chip:hover { border-color: var(--green); }
+input:focus { box-shadow: 0 0 0 4px rgb(134 224 60 / .18); }
+.btn:active, .chip:active, .close:active { transform: scale(.96); }
+
+dialog, dialog::backdrop { opacity: 0; transition: opacity .25s, transform .3s var(--ease), overlay .25s allow-discrete, display .25s allow-discrete; }
+dialog { transform: translateY(14px) scale(.97); }
+dialog[open] { opacity: 1; transform: none; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open] { opacity: 0; transform: translateY(14px) scale(.97); }
+  dialog[open]::backdrop { opacity: 0; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes bob { 50% { transform: translateY(-7px); } }
 @media (max-width: 520px) {
   .hero { padding: 28px 0 22px; }
@@ -144,5 +169,5 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; }
 }
