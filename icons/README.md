@@ -1,3 +1,1 @@
-# APKDrop icons
-
-Store one folder per app here. Example: `icons/delta/ICON.png`.
+Store one folder per app here, for example `icons/delta/icon.png`.

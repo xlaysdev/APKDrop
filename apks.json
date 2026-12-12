@@ -9,13 +9,62 @@
       "icon_url": "icons/delta/icon.png",
       "category": "Cheats"
     },
-    {"name": "Doki Doki Literature club",
-      "url": "https://dl.apkvision.org/doki-doki-literature-club/Doki-Doki-Literature-Club-v1.3.11.1-unlocked-apkvision.apk",
-      "version": "1.3.11.1",
+    {
+      "name": "Doki Doki Literature Club",
+      "url": "https://store.epicgames.com/p/doki-doki-literature-club-android-467d8c",
       "description": "Doki Doki Literature Club is a visual novel where you join a high school literature club with four girls and spend your time writing poems, making choices, and building friendships.",
-      "full_description": " Hi, Monika here!\n\nWelcome to the Literature Club! It's always been a dream of mine to make something special out of the things I love. Now that you're a club member, you can help me make that dream come true in this cute game!\n\nEvery day is full of chit-chat and fun activities with all of my adorable and unique club members:\n\nSayori, the youthful bundle of sunshine who values happiness the most; Natsuki, the deceivingly cute girl who packs an assertive punch; Yuri, the timid and mysterious one who finds comfort in the world of books; ...And, of course, Monika, the leader of the club! That's me!\n\nI'm super excited for you to make friends with everyone and help the Literature Club become a more intimate place for all my members. But I can tell already that you're a sweetheart—will you promise to spend the most time with me? ♥",
+      "full_description": "Hi, Monika here!\n\nWelcome to the Literature Club! It's always been a dream of mine to make something special out of the things I love. Now that you're a club member, you can help me make that dream come true in this cute game!\n\nEvery day is full of chit-chat and fun activities with all of my adorable and unique club members:\n\nSayori, the youthful bundle of sunshine who values happiness the most; Natsuki, the deceivingly cute girl who packs an assertive punch; Yuri, the timid and mysterious one who finds comfort in the world of books; ...And, of course, Monika, the leader of the club! That's me!\n\nI'm super excited for you to make friends with everyone and help the Literature Club become a more intimate place for all my members. But I can tell already that you're a sweetheart—will you promise to spend the most time with me? ♥",
       "icon_url": "icons/ddlc/icon.png",
-      "category": "Games"
+      "category": "Games",
+      "button": "Get it"
+    },
+    {
+      "id": "shattered-pixel-dungeon",
+      "name": "Shattered Pixel Dungeon",
+      "url": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-Android.apk",
+      "version": "4.0.3",
+      "category": "Games",
+      "description": "Open-source roguelike dungeon crawler with random levels, enemies and items.",
+      "size_bytes": 30529891,
+      "sha256": "acfdc61aabd69ce02d75b21c5b07eb1519f6a001f1c65b13e876e6ce5ac2961d",
+      "min_android": "5.0+",
+      "icon_url": "icons/shattered-pixel-dungeon/icon.png"
+    },
+    {
+      "id": "unciv",
+      "name": "Unciv",
+      "url": "https://github.com/yairm210/Unciv/releases/download/5.0.6/Unciv-signed.apk",
+      "version": "5.0.6",
+      "category": "Games",
+      "description": "Open-source turn-based strategy game about building a civilization.",
+      "size_bytes": 27662625,
+      "sha256": "69d88b09cb8a13bb182697d2e11b452a7536c62076c70de462409d1ae5cf0659",
+      "min_android": "5.0+",
+      "icon_url": "icons/unciv/icon.png"
+    },
+    {
+      "id": "supertuxkart",
+      "name": "SuperTuxKart",
+      "url": "https://github.com/supertuxkart/stk-code/releases/download/1.5/SuperTuxKart-1.5.apk",
+      "version": "1.5",
+      "category": "Games",
+      "description": "Open-source 3D kart racing game.",
+      "size_bytes": 183727403,
+      "sha256": "e1f2f49152abfb8f3ed0ced47981e84096758bff9758563aa3b917111a2a3cbd",
+      "min_android": "5.0+",
+      "icon_url": "icons/supertuxkart/icon.png"
+    },
+    {
+      "id": "luanti",
+      "name": "Luanti",
+      "url": "https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1-arm64-v8a.apk",
+      "version": "5.18.1",
+      "category": "Games",
+      "description": "Open-source voxel game platform, formerly Minetest. This build is for 64-bit ARM devices.",
+      "size_bytes": 17820933,
+      "sha256": "c421f0afa5ff25c0473c5df764ec1b38dc76090de58e4a490c633eaa6c1dfdc1",
+      "min_android": "5.0+",
+      "icon_url": "icons/luanti/icon.png"
     }
   ]
 }

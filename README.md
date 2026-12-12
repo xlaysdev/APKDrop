@@ -1,34 +1,48 @@
 # APKDrop
 
-A lightweight static APK directory. The website reads `apks.json` and builds the download cards automatically.
+A static APK directory in plain HTML, CSS and JavaScript. No build step, no backend. The page reads `apks.json` and builds the cards.
 
-## Add an APK
+## Add an app
 
-Edit `apks.json` and add an object inside the `apps` array:
+Add an object to the `apps` array in `apks.json`:
 
 ```json
 {
-  "apps": [
-    {
-      "name": "Delta",
-      "url": "https://example.com/app.apk",
-      "version": "2.0",
-      "description": "Android app",
-      "icon_url": "icons/delta/ICON.png"
-    }
-  ]
+  "name": "Example",
+  "url": "https://example.com/app.apk",
+  "version": "1.0",
+  "category": "Games",
+  "description": "One or two lines shown on the card.",
+  "full_description": "Longer text shown in the details window.",
+  "icon_url": "icons/example/icon.png"
 }
 ```
 
-Required fields: `name` and `url`. Version, description and `icon_url` are optional. Put each app icon in its own folder under `icons/<app-id>/ICON.png`, then use that relative path in `icon_url`. For example: `icons/delta/ICON.png`. If the icon is missing or the URL is empty, the card shows the app's initial instead. External HTTP(S) image URLs are also supported.
+`name` and `url` (http or https) are required. Everything else is optional.
 
-Commit the change and refresh the site. APKDrop links to the original download host; it does not store or scan APK files.
+| Optional field | Format |
+| --- | --- |
+| `id` | Used in the share link. Defaults to the name. Set it if you may rename the app. |
+| `size_bytes` | Whole number of bytes |
+| `sha256` | 64 hex characters |
+| `updated` | `YYYY-MM-DD`, enables the "Recently updated" sort |
+| `min_android` | Text, for example `8.0+` |
+| `button` | Button label, default `Download`. Use something like `Get it` for store pages. |
+
+To get `size_bytes` and `sha256`, download the APK and run `python tools/apk_info.py app.apk` (Python 3.8 or newer).
+
+Icons go in `icons/<app-id>/icon.png`. File names are case-sensitive on GitHub Pages. A square image of about 192 px is enough.
+
+## Preview locally
+
+```
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`. Opening `index.html` directly from disk will not load the list.
 
 ## Publish with GitHub Pages
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for GitHub Pages to publish. The site URL will be shown in that Pages section and usually looks like `https://xlaysdev.github.io/APKDrop/`.
+In **Settings → Pages**, choose **Deploy from a branch**, then branch `main` and folder `/(root)`.
 
-The site uses plain HTML, CSS and JavaScript; no build step or backend is required.
+APKDrop links to third-party download hosts. It does not store or scan APK files.
