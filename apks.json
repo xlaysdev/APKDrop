@@ -65,6 +65,38 @@
       "sha256": "c421f0afa5ff25c0473c5df764ec1b38dc76090de58e4a490c633eaa6c1dfdc1",
       "min_android": "5.0+",
       "icon_url": "icons/luanti/icon.png"
+    },
+    {
+      "id": "soul-knight",
+      "name": "Soul Knight",
+      "url": "https://play.google.com/store/apps/details?id=com.ChillyRoom.DungeonShooter",
+      "category": "Games",
+      "description": "Top-down dungeon shooter from ChillyRoom. Opens Google Play.",
+      "button": "Get it"
+    },
+    {
+      "id": "vampire-survivors",
+      "name": "Vampire Survivors",
+      "url": "https://play.google.com/store/apps/details?id=com.poncle.vampiresurvivors",
+      "category": "Games",
+      "description": "Survival action game from poncle. Opens Google Play.",
+      "button": "Get it"
+    },
+    {
+      "id": "crossy-road",
+      "name": "Crossy Road",
+      "url": "https://play.google.com/store/apps/details?id=com.yodo1.crossyroad",
+      "category": "Games",
+      "description": "Arcade road-crossing game. Opens Google Play.",
+      "button": "Get it"
+    },
+    {
+      "id": "shadow-fight-2",
+      "name": "Shadow Fight 2",
+      "url": "https://play.google.com/store/apps/details?id=com.nekki.shadowfight",
+      "category": "Games",
+      "description": "Fighting game from Nekki. Opens Google Play.",
+      "button": "Get it"
     }
   ]
 }
