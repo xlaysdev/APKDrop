@@ -1,23 +1,31 @@
 {
   "apps": [
     {
+      "id": "roblox-delta-executor",
       "name": "Roblox Delta Executor",
       "url": "https://delta.filenetwork.vip/file/Delta-2.747.1486.apk",
       "version": "2.747.1486",
       "description": "A premium experience embedded with the latest technologies to enhance your scripting experience to the next level.",
       "full_description": "Delta is the best and safest way to experience the world of scripting with its extensive list of features that will make your life easier.",
       "icon_url": "icons/delta/icon.png",
-      "category": "Cheats"
+      "category": "Cheats",
+      "size_bytes": null,
+      "sha256": null,
+      "min_android": null,
+      "button": "Download"
     },
     {
+      "id": "doki-doki-literature-club",
       "name": "Doki Doki Literature Club",
       "url": "https://dl.apkvision.org/doki-doki-literature-club/Doki-Doki-Literature-Club-v1.3.11.1-unlocked-apkvision.apk",
+      "version": "v1.3.11.1",
       "description": "Doki Doki Literature Club is a visual novel where you join a high school literature club with four girls and spend your time writing poems, making choices, and building friendships.",
       "full_description": "Hi, Monika here!\n\nWelcome to the Literature Club! It's always been a dream of mine to make something special out of the things I love. Now that you're a club member, you can help me make that dream come true in this cute game!\n\nEvery day is full of chit-chat and fun activities with all of my adorable and unique club members:\n\nSayori, the youthful bundle of sunshine who values happiness the most; Natsuki, the deceivingly cute girl who packs an assertive punch; Yuri, the timid and mysterious one who finds comfort in the world of books; ...And, of course, Monika, the leader of the club! That's me!\n\nI'm super excited for you to make friends with everyone and help the Literature Club become a more intimate place for all my members. But I can tell already that you're a sweetheart—will you promise to spend the most time with me? ♥",
       "icon_url": "icons/ddlc/icon.png",
-      "version": "v1.3.11.1",
-      "size_bytes": 1010000000,
       "category": "Games",
+      "size_bytes": 1010000000,
+      "sha256": null,
+      "min_android": null,
       "button": "Get it"
     },
     {
@@ -30,7 +38,9 @@
       "size_bytes": 30529891,
       "sha256": "acfdc61aabd69ce02d75b21c5b07eb1519f6a001f1c65b13e876e6ce5ac2961d",
       "min_android": "5.0+",
-      "icon_url": "icons/shattered-pixel-dungeon/icon.png"
+      "icon_url": "icons/shattered-pixel-dungeon/icon.png",
+      "full_description": null,
+      "button": "Download"
     },
     {
       "id": "unciv",
@@ -42,7 +52,9 @@
       "size_bytes": 27662625,
       "sha256": "69d88b09cb8a13bb182697d2e11b452a7536c62076c70de462409d1ae5cf0659",
       "min_android": "5.0+",
-      "icon_url": "icons/unciv/icon.png"
+      "icon_url": "icons/unciv/icon.png",
+      "full_description": null,
+      "button": "Download"
     },
     {
       "id": "supertuxkart",
@@ -54,7 +66,9 @@
       "size_bytes": 183727403,
       "sha256": "e1f2f49152abfb8f3ed0ced47981e84096758bff9758563aa3b917111a2a3cbd",
       "min_android": "5.0+",
-      "icon_url": "icons/supertuxkart/icon.png"
+      "icon_url": "icons/supertuxkart/icon.png",
+      "full_description": null,
+      "button": "Download"
     },
     {
       "id": "luanti",
@@ -66,38 +80,65 @@
       "size_bytes": 17820933,
       "sha256": "c421f0afa5ff25c0473c5df764ec1b38dc76090de58e4a490c633eaa6c1dfdc1",
       "min_android": "5.0+",
-      "icon_url": "icons/luanti/icon.png"
+      "icon_url": "icons/luanti/icon.png",
+      "full_description": null,
+      "button": "Download"
     },
     {
       "id": "soul-knight",
       "name": "Soul Knight",
       "url": "https://play.google.com/store/apps/details?id=com.ChillyRoom.DungeonShooter",
+      "version": null,
       "category": "Games",
       "description": "Top-down dungeon shooter from ChillyRoom. Opens Google Play.",
+      "full_description": "Soul Knight invites players to assemble in an exhilarating multiplayer experience, teaming up with friends globally to battle a variety of monstrous foes. Set in a world threatened by high-tech aliens who have stolen a magical stone, players can choose from over 20 unique heroes and wield more than 400 distinctive weapons. The game features randomly generated pixel dungeons, ensuring fresh adventures with each playthrough. With intuitive controls, exciting online co-op options, and various game modes, Soul Knight merges action, RPG, and roguelike elements for an engaging and enjoyable gaming experience.",
+      "full_description": null,
+      "icon_url": null,
+      "size_bytes": null,
+      "sha256": null,
+      "min_android": null,
       "button": "Get it"
     },
     {
       "id": "vampire-survivors",
       "name": "Vampire Survivors",
       "url": "https://play.google.com/store/apps/details?id=com.poncle.vampiresurvivors",
+      "version": null,
       "category": "Games",
       "description": "Survival action game from poncle. Opens Google Play.",
+      "full_description": null,
+      "icon_url": null,
+      "size_bytes": null,
+      "sha256": null,
+      "min_android": null,
       "button": "Get it"
     },
     {
       "id": "crossy-road",
       "name": "Crossy Road",
       "url": "https://play.google.com/store/apps/details?id=com.yodo1.crossyroad",
+      "version": null,
       "category": "Games",
       "description": "Arcade road-crossing game. Opens Google Play.",
+      "full_description": null,
+      "icon_url": null,
+      "size_bytes": null,
+      "sha256": null,
+      "min_android": null,
       "button": "Get it"
     },
     {
       "id": "shadow-fight-2",
       "name": "Shadow Fight 2",
       "url": "https://play.google.com/store/apps/details?id=com.nekki.shadowfight",
+      "version": null,
       "category": "Games",
       "description": "Fighting game from Nekki. Opens Google Play.",
+      "full_description": null,
+      "icon_url": null,
+      "size_bytes": null,
+      "sha256": null,
+      "min_android": null,
       "button": "Get it"
     }
   ]
