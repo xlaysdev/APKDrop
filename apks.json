@@ -93,7 +93,7 @@
       "category": "Games",
       "description": "Top-down dungeon shooter from ChillyRoom.",
       "full_description": "Soul Knight is a fast-paced pixel dungeon adventure featuring a large roster of heroes, hundreds of weapons, randomly generated dungeons, alien enemies, and online co-op. Explore changing levels, fight monsters, collect gear, and enjoy a mix of action, RPG, and roguelike gameplay.",
-      "icon_url": "https://apkvision.org/wp-content/uploads/2017/09/soul-knight.jpg",
+      "icon_url": "icons/soul-knight/icon.png",
       "size_bytes": 675850000,
       "sha256": null,
       "min_android": "5.0+",
