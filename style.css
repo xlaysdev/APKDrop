@@ -174,7 +174,7 @@ dialog[open]::backdrop { opacity: 1; }
   .tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; }
+  *, *::before, *::after, dialog::backdrop { animation: none !important; }
 }
 
 /* Page-to-page transitions, where the browser supports them */
@@ -234,6 +234,7 @@ a.btn.ghost { text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; }
+  dialog, dialog::backdrop, .reveal { transition: none !important; }
   .shine::after { display: none; }
 }
