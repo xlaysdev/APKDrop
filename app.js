@@ -88,7 +88,8 @@ function renderCategories() {
   const names = ["All", ...new Set(apps.map(app => app.category))];
   categoryBar.replaceChildren(...names.map(name => {
     const total = name === "All" ? apps.length : apps.filter(a => a.category === name).length;
-    const button = el("button", "chip", name + " " + total);
+    const button = el("button", "side-btn chip");
+    button.append(el("span", "", name), el("span", "total", String(total)));
     button.type = "button";
     button.setAttribute("aria-pressed", String(name === category));
     button.addEventListener("click", () => {

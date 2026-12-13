@@ -99,3 +99,70 @@ async function fetchApps() {
   const raw = Array.isArray(data) ? data : data.apps;
   return normalize(Array.isArray(raw) ? raw : []);
 }
+
+function savedTheme(value) {
+  try {
+    if (value) localStorage.setItem("theme", value);
+    return localStorage.getItem("theme");
+  } catch { return null; }
+}
+
+// Shared by the home page and the app pages. The pages fill #categories.
+function buildSidebar() {
+  const side = el("aside", "sidebar");
+  side.id = "sidebar";
+
+  const home = el("a", "side-btn", "Home");
+  home.href = ROOT.href;
+  const categories = el("nav", "side-list");
+  categories.id = "categories";
+  categories.setAttribute("aria-label", "Filter by category");
+  const random = el("button", "side-btn", "Random app");
+  random.type = "button";
+  const theme = el("button", "side-btn");
+  theme.type = "button";
+  side.append(home, el("p", "side-title", "Categories"), categories,
+    el("p", "side-title", "More"), random, theme);
+
+  const toggle = el("button", "menu", "☰");
+  toggle.type = "button";
+  toggle.setAttribute("aria-label", "Menu");
+  toggle.setAttribute("aria-controls", "sidebar");
+  const shade = el("div", "shade");
+
+  const setOpen = open => {
+    document.body.classList.toggle("side-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  setOpen(false);
+  toggle.addEventListener("click", () => setOpen(!document.body.classList.contains("side-open")));
+  shade.addEventListener("click", () => setOpen(false));
+  side.addEventListener("click", event => { if (event.target.closest("a, button")) setOpen(false); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
+
+  const light = matchMedia("(prefers-color-scheme: light)");
+  const current = () => document.documentElement.dataset.theme || (light.matches ? "light" : "dark");
+  const label = () => { theme.textContent = current() === "light" ? "Dark mode" : "Light mode"; };
+  const stored = savedTheme();
+  if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
+  label();
+  light.addEventListener("change", label);
+  theme.addEventListener("click", () => {
+    const next = current() === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    savedTheme(next);
+    label();
+  });
+
+  random.addEventListener("click", async () => {
+    try {
+      const pool = (await fetchApps()).filter(hasPage);
+      if (pool.length) location.assign(pageUrl(pool[Math.floor(Math.random() * pool.length)]));
+    } catch (error) { console.error("apks.json:", error); }
+  });
+
+  document.querySelector(".top").prepend(toggle);
+  document.body.append(side, shade);
+}
+
+buildSidebar();

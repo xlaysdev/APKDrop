@@ -61,6 +61,14 @@ function show(app, apps) {
   $("#others").replaceChildren(...others.map(related));
   $("#related").hidden = !others.length;
 
+  $("#categories").replaceChildren(...["All", ...new Set(apps.map(item => item.category))].map(name => {
+    const total = name === "All" ? apps.length : apps.filter(item => item.category === name).length;
+    const link = el("a", "side-btn");
+    link.href = name === "All" ? ROOT.href : ROOT.href + "?category=" + encodeURIComponent(name);
+    link.append(el("span", "", name), el("span", "total", String(total)));
+    return link;
+  }));
+
   $("#status").hidden = true;
   $("#app").hidden = false;
   reveal(document.querySelectorAll(".reveal"));
