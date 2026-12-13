@@ -19,7 +19,7 @@
       "id": "doki-doki-literature-club",
       "name": "Doki Doki Literature Club",
       "url": "https://dw.uptodown.net/dwn/MTcrJ3FE_pmj2VvBFpBx3j-3CwHqpzjj0Ma6vL2syStU_WQWUn-cCflT2ySjP2tHkOry0W-sZ7aK84Yb6rJdhZha3pNpcM8VSP1b_SHV-tmt7IEF79_M56p42q4KaLj-/XkfOis08zJta0t22BDxjb7nJk9-TXdtz8NK3PQsx0yVP1LKSqBEJm17oPfawO7lTRKJMJyda-qxniNxsxcnYjVGHszqkI-_bMfmZ7_LA5Dd34Ly9ssvlp3pQOEINIaAF/tOzv7G7ZbZlz-Q0IJFBXvEwM2mcHWr2LRK_Zzg4-Zlf9w2Lmrm3fa31INvCKFviyP3tA4Zgmntw1Ebk_6s6Ay8GNob5MLQFwim-W7BVsB1KwF6n0IIv1CLOyg772WimR/k0y-6PaoZI2_khI0u1kWRjvUtiSoZNoYfvxttekzVr8EpTsYftCmTBSMV06dEZrlxta0ewD0w_vg7iKKbxxiTA==/doki-doki-literature-club-1-3-11-1.apk",
-      "version": "v1.3.11.1",
+      "version": "1.3.11.1",
       "description": "Doki Doki Literature Club is a visual novel where you join a high school literature club with four girls and spend your time writing poems, making choices, and building friendships.",
       "full_description": "Welcome to the Literature Club! Join Sayori, Natsuki, Yuri, and Monika in a charming visual novel about writing poems, making friends, and discovering the stories hidden beneath a cheerful club atmosphere.",
       "icon_url": "icons/ddlc/icon.png",
@@ -27,7 +27,7 @@
       "size_bytes": 1010000000,
       "sha256": null,
       "min_android": null,
-      "button": "Get it"
+      "button": "Download"
     },
     {
       "id": "shattered-pixel-dungeon",
@@ -89,7 +89,7 @@
       "id": "soul-knight",
       "name": "Soul Knight",
       "url": "https://dw.uptodown.net/dwn/MTcrJ3FE_pmj2VvBFpBx3j-3CwHqpzjj0Ma6vL2sySsxt506Un80OGZhZ4xl_mOI15HfvDyWI2pUQ0k71zXP7itQ6nyEFOxXfbWJBF7s8aOcUTQjAEw-kOmKUeyqxgGU/h0ttTMVxdJ7Kjb2V8WF7DmIH3iHWR46iBUWfldkHfTt5erLHEXvmtlWEFPw2I8oZdw8br59a5RenTR-n75tzdgCrVWsxwX1qKA3akTUj2iCs7VFfBrCbv5vlsUqkab-C/QhXrwR3i9uHt19OSFBcW15z7VE-X9_aF6NWKkdKjb1swmuUu6Wp4GOqdcETX4dSfghl9E1P91fRTDNtStTD3hAcRB-FIWObV58h_vTwK04l_N2nQwbc5rYZObvsIV9nq/ajXr9REK59QylunjSl7GYg==/soul-knight-8-8-1.apk",
-      "version": "8.7.0",
+      "version": "8.8.1",
       "category": "Games",
       "description": "Top-down dungeon shooter from ChillyRoom.",
       "full_description": "Soul Knight is a fast-paced pixel dungeon adventure featuring a large roster of heroes, hundreds of weapons, randomly generated dungeons, alien enemies, and online co-op. Explore changing levels, fight monsters, collect gear, and enjoy a mix of action, RPG, and roguelike gameplay.",
@@ -97,7 +97,7 @@
       "size_bytes": 675850000,
       "sha256": null,
       "min_android": "5.0+",
-      "button": "Get it"
+      "button": "Download"
     },
     {
       "id": "vampire-survivors",
