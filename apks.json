@@ -1,3 +1,4 @@
+
 {
   "apps": [
     {
@@ -6,7 +7,7 @@
       "url": "https://delta.filenetwork.vip/file/Delta-2.747.1486.apk",
       "version": "2.747.1486",
       "description": "A premium experience embedded with the latest technologies to enhance your scripting experience to the next level.",
-      "full_description": "Delta is the best and safest way to experience the world of scripting with its extensive list of features that will make your life easier.",
+      "full_description": "Delta is a Roblox scripting tool advertised with a range of scripting and customization features.",
       "icon_url": "icons/delta/icon.png",
       "category": "Cheats",
       "size_bytes": null,
@@ -20,7 +21,7 @@
       "url": "https://dl.apkvision.org/doki-doki-literature-club/Doki-Doki-Literature-Club-v1.3.11.1-unlocked-apkvision.apk",
       "version": "v1.3.11.1",
       "description": "Doki Doki Literature Club is a visual novel where you join a high school literature club with four girls and spend your time writing poems, making choices, and building friendships.",
-      "full_description": "Hi, Monika here!\n\nWelcome to the Literature Club! It's always been a dream of mine to make something special out of the things I love. Now that you're a club member, you can help me make that dream come true in this cute game!\n\nEvery day is full of chit-chat and fun activities with all of my adorable and unique club members:\n\nSayori, the youthful bundle of sunshine who values happiness the most; Natsuki, the deceivingly cute girl who packs an assertive punch; Yuri, the timid and mysterious one who finds comfort in the world of books; ...And, of course, Monika, the leader of the club! That's me!\n\nI'm super excited for you to make friends with everyone and help the Literature Club become a more intimate place for all my members. But I can tell already that you're a sweetheart—will you promise to spend the most time with me? ♥",
+      "full_description": "Welcome to the Literature Club! Join Sayori, Natsuki, Yuri, and Monika in a charming visual novel about writing poems, making friends, and discovering the stories hidden beneath a cheerful club atmosphere.",
       "icon_url": "icons/ddlc/icon.png",
       "category": "Games",
       "size_bytes": 1010000000,
@@ -88,14 +89,14 @@
       "id": "soul-knight",
       "name": "Soul Knight",
       "url": "https://dl.apkvision.org/soul-knight/soul-knight-v8.7.0-mod-menu-apkvision.apk",
-      "version": v8.7.0,
+      "version": "v8.7.0",
       "category": "Games",
       "description": "Top-down dungeon shooter from ChillyRoom.",
-      "full_description": "Soul Knight invites players to assemble in an exhilarating multiplayer experience, teaming up with friends globally to battle a variety of monstrous foes. Set in a world threatened by high-tech aliens who have stolen a magical stone, players can choose from over 20 unique heroes and wield more than 400 distinctive weapons. The game features randomly generated pixel dungeons, ensuring fresh adventures with each playthrough. With intuitive controls, exciting online co-op options, and various game modes, Soul Knight merges action, RPG, and roguelike elements for an engaging and enjoyable gaming experience.",
+      "full_description": "Soul Knight is a fast-paced pixel dungeon adventure featuring a large roster of heroes, hundreds of weapons, randomly generated dungeons, alien enemies, and online co-op. Explore changing levels, fight monsters, collect gear, and enjoy a mix of action, RPG, and roguelike gameplay.",
       "icon_url": "https://apkvision.org/wp-content/uploads/2017/09/soul-knight.jpg",
       "size_bytes": 675850000,
       "sha256": null,
-      "min_android": 5.0+,
+      "min_android": "5.0+",
       "button": "Get it"
     },
     {
