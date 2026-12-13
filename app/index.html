@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <title>APKDrop</title>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../assets/favicon.png" width="32" height="32" alt="">APKDrop</a>
+    <a class="back" href="../">← All apps</a>
+  </header>
+
+  <main class="wrap">
+    <p class="empty" id="status" role="status">Loading…</p>
+    <article id="app" hidden>
+      <div class="banner">
+        <div class="icon big" id="icon"></div>
+        <div class="banner-text">
+          <h1 class="app-name" id="name"></h1>
+          <p class="lead" id="lead"></p>
+          <ul class="pills" id="pills"></ul>
+          <div class="banner-actions">
+            <a class="btn shine" id="download" target="_blank" rel="noopener noreferrer">Download</a>
+            <button type="button" class="btn ghost" id="share">Copy link</button>
+          </div>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="panel reveal">
+          <h2>About</h2>
+          <p class="about" id="about"></p>
+        </section>
+        <section class="panel reveal">
+          <h2>Information</h2>
+          <dl id="facts"></dl>
+        </section>
+      </div>
+      <section class="reveal" id="related" hidden>
+        <h2 class="related-title">More apps</h2>
+        <div class="grid" id="others"></div>
+      </section>
+    </article>
+    <noscript><p class="empty">Turn on JavaScript to see this app.</p></noscript>
+  </main>
+
+  <footer class="wrap">
+    <span>APKDrop</span>
+    <span>Files are hosted by third parties. APKDrop does not store or scan them.</span>
+  </footer>
+
+  <script src="../common.js" defer></script>
+  <script src="./page.js" defer></script>
+</body>
+</html>

@@ -33,6 +33,10 @@ To get `size_bytes` and `sha256`, download the APK and run `python tools/apk_inf
 
 Icons go in `icons/<app-id>/icon.png`. File names are case-sensitive on GitHub Pages. A square image of about 192 px is enough.
 
+## App pages
+
+Each app has a page at `app/?id=<id>`. Entries hosted on apkvision.org do not get one and use the details window on the home page.
+
 ## Preview locally
 
 ```
